@@ -43,6 +43,17 @@
 5. 输出采样率 32000 Hz。v2Pro 的输出在静音段有少量高频底噪，
    可加 ffmpeg 门限：`agate=threshold=0.02:ratio=4:attack=5:release=80`（SNR 35→47 dB）。
 
+## 零样本（v5turbo，旧版）
+
+不训练，直接用官方 GPT-SoVITS v5turbo 预训练底模做 zero-shot（旧版「真寻」就是这个）：
+
+- 配置：`configs/tts_infer_v5turbo.yaml`（`version: v5turbo`；权重用 GPT-SoVITS 自带的
+  `pretrained_models/s1v3.ckpt` + `gsv-v5-pretrained/s2Gv5turbo.pth`，**不需要 Release 权重**）
+- 参考音：`reference/zeroshot_ren2.wav`
+- 参考文本：`モミジのことはあだ名で呼ばないの?スキルの組み合わせが大事だな`
+- 输出 48 kHz；静音段底噪比 v2Pro 低（SNR 40.3 dB），不用门限
+- 试听：`samples/05_zeroshot_v5turbo.mp3`
+
 ### 情绪参考音（`reference/styles/`）
 
 | 文件 | 8 维映射 | 参考文本 |
@@ -64,7 +75,8 @@
 ## 试听
 
 `samples/` 里是 zx_mix 用不同参考音生成的 4 条 mp3（seed 42、已 loudnorm）：
-`01_平静参考`、`02_开心参考`、`03_疑问参考`、`04_开心参考_质问句`。
+`01_平静参考`、`02_开心参考`、`03_疑问参考`、`04_开心参考_质问句`；
+`05_zeroshot_v5turbo` 是零样本旧版（同句）的对照。
 
 ## 训练记录
 
